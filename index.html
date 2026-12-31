@@ -538,7 +538,7 @@
       transition: padding var(--transition);
     }
     .collab-row:first-of-type { border-top: none; }
-    .collab-row:hover { padding-left: 8px; }
+    a.collab-row:hover { padding-left: 8px; }
     .collab-row b { font-weight: 600; font-size: 0.95rem; color: var(--ink); }
     .collab-row span { color: var(--ink-2); font-size: 0.86rem; line-height: 1.6; }
     .collab-row em {
@@ -744,9 +744,9 @@ server.<span class="f">run</span>()  <span class="c"># any MCP client can call i
 
     <div class="hero-facts">
       <div><strong>29</strong><span>public repositories</span></div>
-      <div><strong>420</strong><span>pull requests merged</span></div>
-      <div><strong>7.08k</strong><span>downloads of my library from PyPI</span></div>
-      <div><strong>4</strong><span>live demos you can try today</span></div>
+      <div><strong>460</strong><span>pull requests merged</span></div>
+      <div><strong>7.4k</strong><span>downloads of my library from PyPI</span></div>
+      <div><strong>5</strong><span>live demos and games you can try today</span></div>
     </div>
   </div>
 </header>
@@ -765,7 +765,7 @@ server.<span class="f">run</span>()  <span class="c"># any MCP client can call i
         <span class="eyebrow">Selected projects</span>
         <h2>Things I've built, <em>and measured</em></h2>
       </div>
-      <p>Each one ships with its evaluation: a baseline to beat, a test set nobody tuned on, and the caveats written down. Four are live, so you can try them right now.</p>
+      <p>Each one ships with its evaluation: a baseline to beat, a test set nobody tuned on, and the caveats written down. Five are live, so you can try them right now.</p>
     </div>
 
     <article class="feature reveal">
@@ -804,7 +804,7 @@ server.<span class="f">run</span>()  <span class="c"># any MCP client can call i
         <div class="kicker">MLOps <span class="tag">Live demo</span></div>
         <h3>Fraud-Detection-MLOps</h3>
         <div class="app-name"><span>App name</span><b>Sentinel</b></div>
-        <p>Card-fraud scoring that keeps itself honest. An XGBoost model trained on 6.1M transactions watches for drift, retrains, and only promotes a new model if it beats the current one. Along the way I found a data leak that had been inflating the score, and fixed the split.</p>
+        <p>Card-fraud scoring that keeps itself honest. An XGBoost model trained on 6.1M transactions watches for drift, retrains, and only promotes a new model if it beats the current one. Along the way I found a data leak that had been inflating the score, and fixed the split. The live demo runs a smaller bundled model (AUC 0.795), not the 0.952 one.</p>
         <dl class="stats">
           <div><dt>0.952</dt><dd>AUC, level with AutoGluon's 0.9520</dd></div>
           <div><dt>3.9 ms</dt><dd>to roll back a bad model</dd></div>
@@ -831,7 +831,7 @@ server.<span class="f">run</span>()  <span class="c"># any MCP client can call i
         <p>Upload a CSV and name the target. A crew of agents profiles the data, plans, writes feature code in a sandbox, trains, critiques its own work and writes a model card. The test split is sealed with SHA-256 before any agent runs, so the crew can't grade its own homework.</p>
         <dl class="stats">
           <div><dt>5 / 5</dt><dd>datasets where it beats a default random forest</dd></div>
-          <div><dt>0.934</dt><dd>sealed-holdout AUC on a live 88k-row fraud run</dd></div>
+          <div><dt>0.930</dt><dd>average sealed-holdout AUC over 3 live runs on 88k rows</dd></div>
           <div><dt>3 / 5</dt><dd>datasets where it beats AutoML (FLAML)</dd></div>
         </dl>
         <ul class="chips"><li>LangGraph</li><li>Groq</li><li>FastAPI</li><li>Redis</li><li>Streamlit</li><li>Docker</li></ul>
@@ -903,8 +903,19 @@ server.<span class="f">run</span>()  <span class="c"># any MCP client can call i
           <h4>Arenix</h4>
           <div class="app-name"><span>App name</span><b>Arenix</b></div>
           <p>A real-time 3D social-deduction game where people and AI contestants share an island, do tasks and vote out the impostor. The AI players only say what they actually saw, and an AI impostor lies and shifts the blame. Free to play online.</p>
-          <ul class="chips"><li>309 tests</li><li>FastAPI</li><li>WebSockets</li><li>Three.js</li><li>React</li></ul>
+          <ul class="chips"><li>310 tests</li><li>FastAPI</li><li>WebSockets</li><li>Three.js</li><li>React</li></ul>
           <div class="link-row"><a class="link-pill live" href="https://arenix-40v9.onrender.com" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Play now</a><a class="link-pill" href="https://github.com/Mark007-R/Arenix" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-media"><img src="assets/projects/steelwright.webp" alt="Steelwright shop counter: a customer waits while a carbine is built, with the work order and the parts list" loading="lazy" width="960" height="600" /></div>
+        <div class="card-body">
+          <div class="kicker">3D game &middot; Three.js</div>
+          <h4>SteelWright</h4>
+          <div class="app-name"><span>App name</span><b>Steelwright</b></div>
+          <p>A 3D workshop bench and a shop game that run in the browser. Build what a customer orders, swap about 800 part choices across 50 made-up pieces, then test it on the range. Every model and texture is generated in code.</p>
+          <ul class="chips"><li>Three.js</li><li>JavaScript</li><li>WebGL</li><li>No build step</li></ul>
+          <div class="link-row"><a class="link-pill live" href="https://mark007-r.github.io/SteelWright/Shop.html" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Play now</a><a class="link-pill" href="https://github.com/Mark007-R/SteelWright" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
         </div>
       </article>
       <article class="card reveal">
@@ -1064,7 +1075,7 @@ server.<span class="f">run</span>()  <span class="c"># any MCP client can call i
         <div class="oss-top">
           <span class="ico"><i class="fa-brands fa-python"></i></span>
           <div><h4>easy-mcp-kit</h4><small>pypi.org &middot; v0.4.0</small></div>
-          <div class="count"><strong>7.08k</strong><span>downloads</span></div>
+          <div class="count"><strong>7.4k</strong><span>downloads</span></div>
         </div>
         <p>Released and maintained by me, with a changelog, a security policy and CI on four Python versions. It's also listed in Hashgraph Online's <a href="https://github.com/hashgraph-online/awesome-ai-plugins/pull/383" target="_blank" rel="noopener">awesome-ai-plugins</a> directory through a merged PR.</p>
       </div>
@@ -1072,16 +1083,16 @@ server.<span class="f">run</span>()  <span class="c"># any MCP client can call i
         <div class="oss-top">
           <span class="ico"><i class="fa-solid fa-code-pull-request"></i></span>
           <div><h4>bruno, Hashgraph &amp; onyx</h4><small>upstream contributions</small></div>
-          <div class="count"><strong>2</strong><span>PRs merged</span></div>
+          <div class="count"><strong>3</strong><span>PRs merged</span></div>
         </div>
-        <p>Contributed a merged <a href="https://github.com/usebruno/bruno/pull/9367" target="_blank" rel="noopener">response-detection fix</a> to the <a href="https://github.com/usebruno/bruno/pulls?q=is%3Apr+author%3AMark007-R" target="_blank" rel="noopener">bruno</a> API client and added easy-mcp-kit to <a href="https://github.com/hashgraph-online/awesome-ai-plugins/pull/383" target="_blank" rel="noopener">awesome-ai-plugins</a>. Six more are in review: request, proxy, editor and code-snippet fixes for bruno, and a Jira Service Management connector and a deployment fix for <a href="https://github.com/onyx-dot-app/onyx/pulls?q=is%3Apr+author%3AMark007-R" target="_blank" rel="noopener">onyx</a>.</p>
+        <p>Contributed a <a href="https://github.com/usebruno/bruno/pull/9367" target="_blank" rel="noopener">response-detection fix</a> and a <a href="https://github.com/usebruno/bruno/pull/9366" target="_blank" rel="noopener">proxy fix</a> to the <a href="https://github.com/usebruno/bruno/pulls?q=is%3Apr+author%3AMark007-R" target="_blank" rel="noopener">bruno</a> API client, both merged, and added easy-mcp-kit to <a href="https://github.com/hashgraph-online/awesome-ai-plugins/pull/383" target="_blank" rel="noopener">awesome-ai-plugins</a>. Five more are in review: request, editor and code-snippet fixes for bruno, and a Jira Service Management connector and a deployment fix for <a href="https://github.com/onyx-dot-app/onyx/pulls?q=is%3Apr+author%3AMark007-R" target="_blank" rel="noopener">onyx</a>.</p>
       </div>
     </div>
 
     <div class="collab reveal">
       <div class="collab-head"><h4>Co-built ML projects</h4><span>48 merged pull requests across six repositories</span></div>
       <a class="collab-row" href="https://github.com/anthonyrodrigues443/Drug-Molecule-Property-Prediction" target="_blank" rel="noopener"><b>Drug Molecule Property Prediction</b><span>A 3-model ensemble that matches a graph neural network, plus a SHAP-vs-LIME study.</span><em>11 PRs</em></a>
-      <a class="collab-row" href="https://github.com/anthonyrodrigues443/MatchMind-Dating_Profile_Recommendation_System" target="_blank" rel="noopener"><b>MatchMind recommender</b><span>Embedding pipeline, vector DB, ranker, LLM scoring benchmark and the Streamlit UI.</span><em>11 PRs</em></a>
+      <div class="collab-row"><b>MatchMind recommender</b><span>Embedding pipeline, vector DB, ranker, LLM scoring benchmark and the Streamlit UI. The repository is now private.</span><em>11 PRs</em></div>
       <a class="collab-row" href="https://github.com/anthonyrodrigues443/Fraud-Detection-System" target="_blank" rel="noopener"><b>Fraud Detection System</b><span>Phases 1 to 7, ending with a CatBoost model at F1 1.000, about 240,000&times; faster than an LLM.</span><em>7 PRs</em></a>
       <a class="collab-row" href="https://github.com/anthonyrodrigues443/Visual-Product-Search-Engine" target="_blank" rel="noopener"><b>Visual Product Search</b><span>Image search for fashion, where a 48-D colour feature beat a 2048-D ResNet50.</span><em>7 PRs</em></a>
       <a class="collab-row" href="https://github.com/anthonyrodrigues443/Legal-Contract-Analyzer" target="_blank" rel="noopener"><b>Legal Contract Analyzer</b><span>Clause classification where a tuned LightGBM blend (macro-F1 0.72) beat RoBERTa-large.</span><em>7 PRs</em></a>
