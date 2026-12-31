@@ -217,7 +217,7 @@
     .dlg-bar h2 { font-size: 1.5rem; letter-spacing: -0.025em; line-height: 1.15; overflow-wrap: anywhere; }
     .dlg-bar .icon-btn:hover { background: var(--raised); }
     .dlg-body { overflow-y: auto; overscroll-behavior: contain; padding: 28px 32px 36px; }
-    .dlg-body > img { width: 100%; height: auto; max-height: 360px; object-fit: cover; object-position: top center; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 28px; }
+    .dlg-body > img:not(.cert-view) { width: 100%; height: auto; max-height: 360px; object-fit: cover; object-position: top center; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 28px; }
     .more p { max-width: 68ch; }
     .more p + p { margin-top: 12px; }
     .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 28px 0; padding: 24px 0; border-block: 1px solid var(--line); }
@@ -239,6 +239,19 @@
     .duties b { font-weight: 600; display: block; }
     .duties span { color: var(--muted); }
 
+    /* ---------- certificates ---------- */
+    .certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; align-items: start; }
+    .cert { display: block; text-align: left; }
+    .cert-img { display: block; border-radius: 14px; overflow: hidden; background: var(--raised); padding: 24px 24px 0; }
+    .cert-img img { width: 100%; height: auto; aspect-ratio: 1200 / 800; object-fit: cover; object-position: top center; border-radius: 6px 6px 0 0; box-shadow: var(--shadow); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .cert:hover img { transform: translateY(-8px); }
+    .cert b { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 640; line-height: 1.2; letter-spacing: -0.02em; margin-top: 20px; text-wrap: balance; transition: color 0.2s; }
+    .cert:hover b { color: var(--accent); }
+    .cert small { display: block; font-size: 1rem; color: var(--muted); margin-top: 6px; }
+    .cert-rows h3 small { color: var(--muted); font-weight: 400; }
+    .cert-view { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+    .cert-view + p { margin-top: 16px; color: var(--muted); }
+
     /* ---------- open source ---------- */
     .kit { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 64px; align-items: center; }
     .oss + .oss { margin-top: clamp(48px, 5vw, 72px); }
@@ -252,6 +265,7 @@
     .pr b { font-weight: 550; line-height: 1.4; }
     .pr small { grid-column: 1; font-size: 0.97rem; color: var(--muted); line-height: 1.45; }
     .pr em { grid-column: 2; grid-row: 1 / span 2; font-style: normal; font-size: 0.95rem; font-weight: 550; padding: 3px 10px; border-radius: 6px; background: var(--raised); color: var(--muted); white-space: nowrap; }
+    .band .pr em:not(.ok) { background: color-mix(in srgb, var(--ink) 8%, transparent); }
     .pr em.ok { background: var(--ok-bg); color: var(--ok); }
     a.pr:hover b { color: var(--accent); }
     .pr-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; }
@@ -265,8 +279,8 @@
     .habits { margin-top: 32px; display: grid; gap: 16px; }
     .habits b { display: block; font-weight: 600; }
     .habits span { color: var(--muted); }
-    .tools > div { padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
-    .tools > div:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+    .tools > div { padding: 20px 0; border-top: 1px solid var(--line); }
+    .tools > div:last-child { border-bottom: 1px solid var(--line); }
     .tools dt { font-weight: 600; }
     .tools dd { color: var(--muted); margin-top: 4px; }
 
@@ -325,6 +339,11 @@
       .stage-panel a { right: 10px; bottom: 10px; min-height: 42px; padding: 0 16px; }
       .mosaic { gap: 44px 0; }
       .w7, .w6, .w5, .w4 { grid-column: 1 / -1; }
+      .certs { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .cert { display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 16px; }
+      .cert-img { grid-row: 1 / span 2; align-self: start; padding: 10px 10px 0; border-radius: 10px; }
+      .cert b { font-size: 1.12rem; margin-top: 2px; align-self: end; }
+      .cert small { margin-top: 2px; }
       .shot, .w4 .shot { height: 230px; }
       .shot img:not(.fill) { left: 20px; top: 20px; width: calc(100% + 60px); }
       .w5 .shot img:not(.fill), .w4 .shot img:not(.fill) { left: 20px; top: 20px; width: calc(100% + 60px); }
@@ -360,6 +379,7 @@
     <div class="nav-links" id="nav-links">
       <a href="#projects">Projects</a>
       <a href="#work">Work</a>
+      <a href="#certificates">Certificates</a>
       <a href="#open-source">Open source</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -404,7 +424,7 @@
     </div>
 
     <div class="facts">
-      <span><b>460</b> merged pull requests</span>
+      <span><b>462</b> merged pull requests</span>
       <span><b>29</b> public repositories</span>
       <span><b>7.4k</b> PyPI downloads</span>
     </div>
@@ -636,7 +656,64 @@ server.<span class="f">run</span>()</pre></div>
   </div>
 </section>
 
-<section id="open-source">
+<section id="certificates">
+  <div class="wrap">
+    <div class="head">
+      <h2>Certificates</h2>
+      <p>Courses I've finished alongside the projects. Click any of them to see the certificate.</p>
+    </div>
+    <div class="certs">
+      <button class="cert" type="button" data-src="assets/certificates/langchain-evals.webp" data-title="Improving Agents with Evals" data-org="LangChain Academy, December 2026">
+        <span class="cert-img"><img src="assets/certificates/langchain-evals.webp" alt="" loading="lazy" width="1200" height="849" /></span>
+        <b>Improving Agents with Evals</b>
+        <small>LangChain Academy, December 2026</small>
+      </button>
+      <button class="cert" type="button" data-src="assets/certificates/dubai-prompters.webp" data-title="1 Million Prompters: Prompt Engineering" data-org="Dubai Future Foundation">
+        <span class="cert-img"><img src="assets/certificates/dubai-prompters.webp" alt="" loading="lazy" width="1200" height="850" /></span>
+        <b>1 Million Prompters: Prompt Engineering</b>
+        <small>Dubai Future Foundation</small>
+      </button>
+      <button class="cert" type="button" data-src="assets/certificates/linkedin-llms.webp" data-title="Generative AI: Working with Large Language Models" data-org="LinkedIn Learning, August 2025">
+        <span class="cert-img"><img src="assets/certificates/linkedin-llms.webp" alt="" loading="lazy" width="1200" height="928" /></span>
+        <b>Generative AI: Working with Large Language Models</b>
+        <small>LinkedIn Learning, August 2025</small>
+      </button>
+    </div>
+    <ul class="rows cert-rows">
+      <li class="row"><h3>Kaggle<small>June and July 2025</small></h3>
+        <div class="acts wide">
+          <button class="link" type="button" data-src="assets/certificates/kaggle-intro-ml.webp" data-title="Intro to Machine Learning" data-org="Kaggle">Intro to Machine Learning</button>
+          <button class="link" type="button" data-src="assets/certificates/kaggle-intermediate-ml.webp" data-title="Intermediate Machine Learning" data-org="Kaggle">Intermediate Machine Learning</button>
+          <button class="link" type="button" data-src="assets/certificates/kaggle-feature-engineering.webp" data-title="Feature Engineering" data-org="Kaggle">Feature Engineering</button>
+          <button class="link" type="button" data-src="assets/certificates/kaggle-data-visualization.webp" data-title="Data Visualization" data-org="Kaggle">Data Visualization</button>
+          <button class="link" type="button" data-src="assets/certificates/kaggle-intro-sql.webp" data-title="Intro to SQL" data-org="Kaggle">Intro to SQL</button>
+          <button class="link" type="button" data-src="assets/certificates/kaggle-advanced-sql.webp" data-title="Advanced SQL" data-org="Kaggle">Advanced SQL</button>
+        </div>
+      </li>
+      <li class="row"><h3>LinkedIn Learning<small>July 2025</small></h3>
+        <div class="acts wide">
+          <button class="link" type="button" data-src="assets/certificates/linkedin-ml-foundations.webp" data-title="Machine Learning with Python: Foundations" data-org="LinkedIn Learning">Machine Learning with Python: Foundations</button>
+          <button class="link" type="button" data-src="assets/certificates/linkedin-logistic-regression.webp" data-title="Logistic Regression" data-org="LinkedIn Learning">Logistic Regression</button>
+          <button class="link" type="button" data-src="assets/certificates/linkedin-decision-trees.webp" data-title="Decision Trees" data-org="LinkedIn Learning">Decision Trees</button>
+          <button class="link" type="button" data-src="assets/certificates/linkedin-kmeans.webp" data-title="k-Means Clustering" data-org="LinkedIn Learning">k-Means Clustering</button>
+          <button class="link" type="button" data-src="assets/certificates/linkedin-association-rules.webp" data-title="Association Rules" data-org="LinkedIn Learning">Association Rules</button>
+          <button class="link" type="button" data-src="assets/certificates/linkedin-ai-machine-learning.webp" data-title="AI Foundations: Machine Learning" data-org="LinkedIn Learning">AI Foundations: Machine Learning</button>
+          <button class="link" type="button" data-src="assets/certificates/linkedin-ai-neural-networks.webp" data-title="AI Foundations: Neural Networks" data-org="LinkedIn Learning">AI Foundations: Neural Networks</button>
+          <button class="link" type="button" data-src="assets/certificates/linkedin-deep-learning.webp" data-title="Deep Learning: Getting Started" data-org="LinkedIn Learning">Deep Learning: Getting Started</button>
+        </div>
+      </li>
+      <li class="row"><h3>Job simulations<small>Short online tasks on Forage, 2024 and 2025</small></h3>
+        <div class="acts wide">
+          <button class="link" type="button" data-src="assets/certificates/deloitte-data-analytics.webp" data-title="Data Analytics, Deloitte" data-org="Job simulations">Data Analytics, Deloitte</button>
+          <button class="link" type="button" data-src="assets/certificates/goldman-sachs-software-engineering.webp" data-title="Software Engineering, Goldman Sachs" data-org="Job simulations">Software Engineering, Goldman Sachs</button>
+          <button class="link" type="button" data-src="assets/certificates/verizon-cloud-platform.webp" data-title="Cloud Platform, Verizon" data-org="Job simulations">Cloud Platform, Verizon</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="open-source" class="band">
   <div class="wrap">
     <div class="head">
       <h2>Open source</h2>
@@ -677,7 +754,7 @@ server.<span class="f">run</span>()</pre></div>
   </div>
 </section>
 
-<section id="about" class="band">
+<section id="about">
   <div class="wrap">
     <div class="head"><h2>About</h2></div>
     <div class="about">
@@ -816,6 +893,17 @@ server.<span class="f">run</span>()</pre></div>
   });
   const linked = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
   if (linked && $('.open', linked)) openProject(linked);
+
+  // certificates
+  $$('[data-src]').forEach((el) => el.addEventListener('click', () => {
+    const img = new Image();
+    img.className = 'cert-view';
+    img.src = el.dataset.src;
+    img.alt = 'Certificate: ' + el.dataset.title + ', ' + el.dataset.org;
+    const org = document.createElement('p');
+    org.textContent = el.dataset.org;
+    show(el.dataset.title, [img, org]);
+  }));
 
   // copy email
   const copy = $('#copy-email');
